@@ -1,0 +1,9 @@
+services:
+  php-app:
+    image: php:8.2-apache
+    ports:
+      - "${PORT:-8088}:80"   # usa PORT se presente, altrimenti 8088
+    volumes:
+      - ./src:/var/www/html          # webroot
+      - ./esercizi:/var/www/esercizi # opzionale: script CLI/altro
+    
